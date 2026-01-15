@@ -1,0 +1,49 @@
+@use './variables.scss' as *;
+
+:root {
+    font-family: $font-family-main;
+    line-height: 1.5;
+    font-weight: 400;
+
+    color: $color-text-main;
+    background-color: $color-bg;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: $color-bg;
+}
+
+button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul,
+ol {
+    list-style: none;
+}

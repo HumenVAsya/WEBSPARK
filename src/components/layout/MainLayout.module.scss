@@ -1,0 +1,57 @@
+@use "../../styles/variables" as *;
+
+.container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: $color-bg;
+}
+
+.shape {
+  position: absolute;
+  z-index: 0;
+}
+
+.bgLeft {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 700px;
+  aspect-ratio: 4 / 3;
+  background: url("/bg-left.svg") no-repeat left top / contain;
+
+  -webkit-mask-image: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.2) 0%,
+      rgba(0, 0, 0, 1) 60%);
+  mask-image: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.2) 0%,
+      rgba(0, 0, 0, 1) 60%);
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+
+
+.bgRight {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 700px;
+  aspect-ratio: 4 / 3;
+  background-image: url("/bg-right.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: right top;
+}
+
+@media (max-width: 1479px) {
+
+  .bgLeft,
+  .bgRight {
+    opacity: 0.35;
+  }
+}

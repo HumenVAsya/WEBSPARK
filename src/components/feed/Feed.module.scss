@@ -1,0 +1,58 @@
+@use '../../styles/variables.scss';
+
+.feedContainer {
+    position: relative;
+    z-index: 10;
+    max-width: 836px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.content {
+    position: relative;
+}
+
+.content {
+    &.grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+
+        @media (max-width: 768px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (max-width: 480px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &.list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+.loadMoreContainer {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    padding-bottom: 60px;
+}
+
+.loadMoreBtn {
+    border: 1px solid #ccc;
+    padding: 10px 30px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+    background: white;
+    transition: all 0.2s;
+
+    &:hover {
+        border-color: #999;
+        color: #333;
+    }
+}
